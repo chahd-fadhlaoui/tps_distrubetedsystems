@@ -1,0 +1,18 @@
+syntax = "proto3";
+option java_multiple_files = true;
+
+package com.gourmet.accounting;
+
+service AccountingService {
+  rpc AuthorizeCard(AuthorizeRequest) returns (AuthorizeResponse);
+  // authorized == true if amount < 100 else false
+}
+
+message AuthorizeRequest {
+  string orderId = 1;   // لازم =1
+  double amount = 2;    // لازم =2
+}
+
+message AuthorizeResponse {
+  bool authorized = 1;  // لازم =1
+}

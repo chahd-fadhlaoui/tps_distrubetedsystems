@@ -1,0 +1,18 @@
+syntax = "proto3";          // لازم هوني ;
+
+option java_multiple_files = true;
+
+package com.gourmet.order;
+
+service OrderService {
+  rpc UpdateStatus(UpdateStatusRequest) returns (UpdateStatusResponse);
+}
+
+message UpdateStatusRequest {
+  string orderId = 1;         // لازم =1
+  string status = 2;          // لازم =2
+}
+
+message UpdateStatusResponse {
+  bool acknowledged = 1;      // لازم =1
+}

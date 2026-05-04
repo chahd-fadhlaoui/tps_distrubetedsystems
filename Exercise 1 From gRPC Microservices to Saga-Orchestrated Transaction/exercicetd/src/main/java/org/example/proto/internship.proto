@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package internship;
+
+option java_package = "com.internship.grpc";
+
+service ApplicationService {
+
+  rpc CreateInternship (CreateRequest)
+      returns (CreateResponse);
+
+  rpc ValidateApplication (ValidateRequest)
+      returns (ValidateResponse);
+
+  rpc TrackApplicationStatus (TrackRequest)
+      returns (TrackResponse);
+}
+
+message CreateRequest {
+  string studentId = 1;
+  string internshipTopic = 2;
+}
+
+message CreateResponse {
+  string applicationId = 1;
+  string status = 2;
+  string studentId = 3;
+  string internshipTopic = 4;
+
+}
+
+message ValidateRequest {
+  string applicationId = 1;
+}
+
+message ValidateResponse {
+  string message = 1;
+  bool approved = 2;
+}
+
+message TrackRequest {
+  string applicationId = 1;
+}
+
+message TrackResponse {
+  string applicationId = 1;
+  string status = 2;
+}
